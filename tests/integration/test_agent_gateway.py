@@ -1,0 +1,303 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+"""Agent bridge authentication, budget, and scoped evidence."""
+
+from datetime import timedelta
+
+import pytest
+from agent_gateway_fixtures import NOW, _agent_post, _operation, _setup
+from fastapi.testclient import TestClient
+
+from forecast_anything.api.app import create_app
+from forecast_anything.contracts import (
+    DiscoveryBudget,
+    DiscoveryEpoch,
+    DomainError,
+    EventRecord,
+    RunRecord,
+)
+from forecast_anything.discovery.candidates import CandidateProposal, compile_proposal
+from forecast_anything.jobs import JobQueue
+from forecast_anything.runtime import Runtime
+from forecast_anything.store import Ledger
+from forecast_anything.worker import Worker
+
+
+def test_agent_gateway_allows_only_internal_docker_agent_http_origin():
+    from forecast_anything.discovery.agent_gateway import AgentGateway
+
+    assert (
+        AgentGateway("http://agent:3000", token="bridge-token").base_url
+        == "http://agent:3000"
+    )
+    for unsafe in ("http://agent:3001", "http://remote-agent:3000"):
+        with pytest.raises(DomainError, match="invalid_agent_gateway_config"):
+            AgentGateway(unsafe, token="bridge-token")
+
+
+def test_agent_token_is_scoped_and_operation_is_bound_to_session(tmp_path):
+    client, ledger, job, _, csv = _setup(tmp_path)
+    payload = _operation(job.job_id)
+    assert _agent_post(client, payload, token="workspace").status_code == 401
+    assert (
+        client.get("/v1/sources", headers={"Authorization": "Bearer agent"}).status_code
+        == 401
+    )
+    assert _agent_post(client, {**payload, "session_id": "wrong"}).status_code == 422
+    assert _agent_post(client, {**payload, "epoch_id": "wrong"}).status_code == 422
+    assert ledger.discovery_usage("epoch") == (1, 0)
+    response = _agent_post(client, payload)
+    assert response.status_code == 200
+    assert response.json()["result"]["source_id"] == "sales"
+    assert str(csv) not in response.text
+    assert ledger.discovery_usage("epoch") == (1, 1)
+
+
+def test_agent_tool_call_replay_is_stable_and_cannot_reset_budget(tmp_path):
+    client, ledger, job, _, _ = _setup(tmp_path, max_tool_calls=1)
+    first = _agent_post(client, _operation(job.job_id))
+    assert first.status_code == 200
+    ledger = Ledger(ledger.path, clock=lambda: NOW)
+    replay = _agent_post(client, _operation(job.job_id))
+    assert replay.status_code == 200
+    assert replay.json() == first.json()
+    changed = _agent_post(client, _operation(job.job_id, value={"source_id": "other"}))
+    assert changed.status_code == 409
+    assert changed.json()["code"] == "idempotency_conflict"
+    extra = _agent_post(client, _operation(job.job_id, call_key="call-2"))
+    assert extra.status_code == 422
+    assert extra.json()["code"] == "discovery_budget_exhausted"
+    assert ledger.discovery_usage("epoch") == (1, 1)
+
+
+def test_exhausted_tool_budget_does_not_block_completed_session_poll(tmp_path):
+    client, ledger, job, candidate, _ = _setup(tmp_path, max_tool_calls=4)
+    queue = JobQueue(ledger)
+    now = [NOW]
+
+    class Gateway:
+        calls = 0
+
+        def poll(self, session_id):
+            assert session_id == "session-1"
+            self.calls += 1
+            return None if self.calls == 1 else (candidate,)
+
+    gateway = Gateway()
+    runtime = Runtime(ledger, {}, {}, lambda: now[0])
+    first = queue.claim("first", NOW, 60)
+    assert first.job_id == job.job_id
+    assert (
+        Worker(runtime, queue, discovery_gateway=gateway)._poll_discovery(first, NOW)
+        is None
+    )
+    for index in range(3):
+        response = _agent_post(
+            client, _operation(job.job_id, call_key=f"inspect-{index}")
+        )
+        assert response.status_code == 200
+    proposal = _operation(
+        job.job_id,
+        call_key="propose",
+        tool="proposeCandidates",
+        value={
+            "proposals": [
+                {
+                    "template_id": "forecast_change",
+                    "source_ids": ["sales"],
+                    "reason": "Existing frozen question",
+                }
+            ]
+        },
+    )
+    assert _agent_post(client, proposal).status_code == 200
+    assert ledger.discovery_usage("epoch") == (1, 4)
+    assert (
+        _agent_post(client, _operation(job.job_id, call_key="fifth")).json()["code"]
+        == "discovery_budget_exhausted"
+    )
+
+    now[0] += timedelta(seconds=30)
+    second = queue.claim("second", now[0], 60)
+    result = Worker(runtime, queue, discovery_gateway=gateway)._poll_discovery(
+        second, now[0]
+    )
+    queue.complete(second, now[0], result)
+    assert queue.get(job.job_id).state == "completed"
+    assert result["candidate_ids"] == [candidate.candidate_id]
+    assert ledger.discovery_usage("epoch") == (1, 4)
+
+
+def test_completed_job_allows_only_replay_of_an_existing_tool_call(tmp_path):
+    client, ledger, job, _, _ = _setup(tmp_path)
+    payload = _operation(job.job_id)
+    first = _agent_post(client, payload)
+    queue = JobQueue(ledger)
+    claimed = queue.claim("owner", NOW, 60)
+    queue.complete(claimed, NOW, {})
+    replay = _agent_post(client, payload)
+    assert replay.status_code == 200
+    assert replay.json() == first.json()
+    assert _agent_post(client, {**payload, "call_key": "new"}).status_code == 422
+    assert ledger.discovery_usage("epoch") == (1, 1)
+
+
+def test_agent_boundary_rejects_unconfigured_token_and_malformed_input(tmp_path):
+    client, ledger, job, _, _ = _setup(tmp_path)
+    runtime = Runtime(ledger, {}, {}, lambda: NOW)
+    disabled = TestClient(create_app(ledger, runtime, workspace_token="workspace"))
+    assert _agent_post(disabled, _operation(job.job_id), token="").status_code == 401
+    with pytest.raises(DomainError, match="invalid_agent_token"):
+        create_app(ledger, runtime, workspace_token="same", agent_token="same")
+    malformed = _agent_post(
+        client, _operation(job.job_id, value={"source_id": ["sales"]})
+    )
+    assert malformed.status_code == 422
+    assert malformed.json()["code"] == "invalid_agent_input"
+
+
+def test_agent_proposal_reuses_frozen_identity_and_preserves_unregistered_idea(
+    tmp_path,
+):
+    client, ledger, job, candidate, _ = _setup(tmp_path)
+    payload = _operation(
+        job.job_id,
+        tool="proposeCandidates",
+        value={
+            "proposals": [
+                {
+                    "template_id": "forecast_change",
+                    "source_ids": ["sales"],
+                    "reason": "Reworded by an agent",
+                    "selection_method": "prespecified_holdout",
+                }
+            ]
+        },
+    )
+    result = _agent_post(client, payload)
+    assert result.status_code == 200
+    assert result.json()["result"]["candidateIds"] == [candidate.candidate_id]
+    assert (
+        result.json()["result"]["candidates"][0]["candidate_id"]
+        == candidate.candidate_id
+    )
+    assert ledger.get_discovery_epoch("epoch").final_origin_ids == ()
+    assert ledger.discovery_usage("epoch") == (1, 1)
+    payload["call_key"] = "call-2"
+    payload["input"]["proposals"][0]["template_id"] = "new_question"
+    exploratory = _agent_post(client, payload)
+    assert exploratory.status_code == 200
+    idea = exploratory.json()["result"]["candidates"][0]
+    assert idea["executable"] is False
+    assert idea["unresolved"] == ["unregistered_template"]
+    assert (
+        idea["candidate_id"]
+        in ledger.get_discovery_epoch("epoch").explored_candidate_ids
+    )
+    assert ledger.get_candidate(idea["candidate_id"]).graph.nodes == ()
+    assert ledger.list_watches() == ()
+    assert ledger.discovery_usage("epoch") == (2, 2)
+
+
+def test_agent_cannot_forge_graph_or_append_after_final_origin_is_reserved(tmp_path):
+    client, ledger, job, candidate, _ = _setup(tmp_path)
+    forged = _operation(
+        job.job_id,
+        tool="proposeCandidates",
+        value={
+            "proposals": [
+                {
+                    "template_id": "forecast_change",
+                    "source_ids": ["sales"],
+                    "reason": "Forge",
+                    "graph": {"nodes": [{"provider": "unregistered"}]},
+                }
+            ]
+        },
+    )
+    invalid = _agent_post(client, forged)
+    assert invalid.status_code == 422
+    assert invalid.json()["code"] == "invalid_agent_input"
+    assert ledger.discovery_usage("epoch")[0] == 1
+
+    sealed_candidate = compile_proposal(
+        CandidateProposal(
+            template_id="forecast_change", source_ids=("sales",), reason="Frozen"
+        ),
+        candidate.source_profiles,
+        epoch_id="sealed",
+    )
+    ledger.put_discovery_epoch(
+        DiscoveryEpoch(
+            epoch_id="sealed",
+            source_snapshot_ids=(),
+            explored_candidate_ids=(sealed_candidate.candidate_id,),
+            final_origin_ids=("fresh-final",),
+            final_candidate_id=sealed_candidate.candidate_id,
+        ),
+        DiscoveryBudget(max_candidates=3, max_tool_calls=4),
+    )
+    ledger.register_candidate(sealed_candidate)
+    sealed_job = JobQueue(ledger).enqueue(
+        "discovery/sealed",
+        {
+            "kind": "discovery",
+            "epoch_id": "sealed",
+            "source_ids": ["sales"],
+            "session_id": "session-2",
+        },
+    )
+    proposal = _operation(
+        sealed_job.job_id,
+        call_key="new",
+        tool="proposeCandidates",
+        value={
+            "proposals": [
+                {
+                    "template_id": "new_question",
+                    "source_ids": ["sales"],
+                    "reason": "New",
+                }
+            ]
+        },
+    )
+    proposal["epoch_id"] = "sealed"
+    proposal["session_id"] = "session-2"
+    rejected = _agent_post(client, proposal)
+    assert rejected.status_code == 422
+    assert rejected.json()["code"] == "exploration_closed"
+    assert ledger.get_discovery_epoch("sealed").explored_candidate_ids == (
+        sealed_candidate.candidate_id,
+    )
+
+
+def test_agent_explanation_contains_only_evidence_from_a_scoped_run(tmp_path):
+    client, ledger, job, _, _ = _setup(tmp_path)
+    run = RunRecord(
+        run_id="run-1",
+        graph_id="graph",
+        graph_version=1,
+        as_of=NOW,
+        snapshot_ids=("snap",),
+        requested_provider={},
+        actual_provider={},
+        state="completed",
+        results={},
+        evidence_ids=("evidence-1",),
+        scenario_id=None,
+        parent_run_id=None,
+    )
+    event = EventRecord(
+        cursor=0,
+        event_id="start",
+        kind="run_started",
+        run_id=run.run_id,
+        payload={"source_bindings": {"sales": "snap"}},
+    )
+    ledger.append_run(run, (event,), "run-key")
+    result = _agent_post(
+        client,
+        _operation(job.job_id, tool="explainRun", value={"run_id": "run-1"}),
+    )
+    assert result.status_code == 200
+    assert result.json()["result"]["evidenceIds"] == ["evidence-1"]
+    assert "probability" not in result.json()["result"]["text"].lower()

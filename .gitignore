@@ -1,0 +1,43 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Local working materials and legacy document links
+/work/
+/outputs/
+/roadmap.md
+
+# Local state, model caches and credentials
+.local/
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.import_linter_cache/
+.coverage
+.coverage.*
+node_modules
+/apps/console/dist/
+/apps/console/playwright-report/
+/apps/console/test-results/
+.DS_Store
+
+# Local build outputs and workspace databases
+/dist/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Downloaded model artifacts
+.cache/
+models/
+weights/
+*.safetensors
+*.pt
+*.pth

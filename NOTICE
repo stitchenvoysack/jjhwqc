@@ -1,0 +1,47 @@
+Forecast Anything
+
+Copyright 2026 Francesco Gabrieli and the Forecast Anything contributors.
+
+Project code is released under the Apache License 2.0; see LICENSE. This notice
+grants no trademark rights in the name Forecast Anything.
+
+Third-party software retains its own copyright and license terms. The Python
+dependency inventory is in pyproject.toml and uv.lock. The console and public site inventories are in their
+package.json and package-lock.json files.
+Retain applicable third-party notices when redistributing their artifacts;
+this file is not a complete third-party license inventory or SBOM.
+
+The console and static site include IBM Plex Sans, distributed through Google
+Fonts under the SIL Open Font License 1.1. The font copyright and complete license
+are retained in apps/console/public/fonts/OFL.txt and site/src/fonts/OFL.txt.
+Source: https://github.com/google/fonts/tree/main/ofl/ibmplexsans.
+
+The optional Timestral integration has separate code and model-weight terms:
+- Source: mistralai/timestral, Apache-2.0, pinned in integrations/models.lock.json.
+- Weights: mistralai/Timestral-28M and mistralai/Timestral-123M, Modified MIT,
+  separately pinned in that lock.
+  An owner-authorized local CPU parity run and benchmark are recorded separately;
+  each user/deployment must assess its own weight-license applicability. Model
+  weights are not licensed by the project's Apache-2.0 LICENSE.
+See docs/implementation/timestral.md for the recorded restrictions and gate.
+
+Other optional local models have their own pinned code and weight terms in
+integrations/models.lock.json:
+- Chronos-3 Small and Mini (Amazon): code chronos-forecasting 3.0.0, Apache-2.0;
+  weights Apache-2.0, commercial use allowed.
+- TimesFM 2.5 (Google): code timesfm 3.0.2, Apache-2.0; weights Apache-2.0,
+  commercial use allowed.
+These notices name the licences of third-party models. They do not use or imply
+any endorsement by Amazon or Google.
+
+External benchmark datasets are separately attributed in benchmarks/manifest.yaml:
+- UCI Online Retail II, DOI 10.24432/C5CG6D, recorded as CC-BY-4.0.
+- UCI Individual Household Electric Power Consumption, DOI 10.24432/C58K54,
+  recorded as CC-BY-4.0.
+- Wikimedia pageview aggregates, recorded as CC0-1.0, with source and access
+  policy URLs in the manifest.
+Dataset source files, prepared observations, and any redistribution of them
+remain subject to their own terms. Transformations and availability/timezone
+assumptions are recorded in the manifest. Synthetic scenarios are labeled and
+excluded from observed benchmark scores. The bundled minimal observations are
+synthetic example data, not a redistribution of those external datasets.

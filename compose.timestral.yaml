@@ -1,0 +1,30 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# This stack runs Timestral only. Forecast Anything's other local models are documented in docs/models.md.
+# Compatibility overlay: the default images already require pinned local Timestral.
+# Prepare the shared cache explicitly with: docker compose run --rm worker model prepare
+services:
+  core:
+    build:
+      target: api-timestral
+    environment:
+      FORECAST_ANYTHING_TIMESTRAL_ENABLED: "1"
+      FORECAST_ANYTHING_TIMESTRAL_CHECKPOINT: mistralai/Timestral-28M
+      FORECAST_ANYTHING_TIMESTRAL_REVISION: 49b26409ac87b5935539a5d8ffe7f397b720db47
+      FORECAST_ANYTHING_TIMESTRAL_CODE_REVISION: a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff
+
+  worker:
+    build:
+      target: worker-timestral
+    environment:
+      FORECAST_ANYTHING_TIMESTRAL_ENABLED: "1"
+      FORECAST_ANYTHING_TIMESTRAL_CHECKPOINT: mistralai/Timestral-28M
+      FORECAST_ANYTHING_TIMESTRAL_REVISION: 49b26409ac87b5935539a5d8ffe7f397b720db47
+      FORECAST_ANYTHING_TIMESTRAL_CODE_REVISION: a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff
+      HF_HOME: /cache/huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - timestral-cache:/cache
+
+volumes:
+  timestral-cache:

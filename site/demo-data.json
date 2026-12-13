@@ -1,0 +1,879 @@
+{
+  "source": "scripts/run_example.py",
+  "generated_from": "Actual pinned local Timestral product runs on synthetic checked-in examples at their declared historical origins",
+  "examples": [
+    {
+      "id": "retail",
+      "label": "Retail",
+      "source_id": "retail_items",
+      "graph_id": "demo_retail_timestral",
+      "graph_version": 1,
+      "snapshot_id": "95ff2c1cca1fce33cff3017ddb57797918566bd8b60b8d436c5fac390ba17b2d",
+      "run_id": "bdc999714f43b2b4ad611dec32d104cbddcecb728fc58e83958a48689592b1b8",
+      "as_of": "2026-10-21T00:00:00Z",
+      "cadence": "daily",
+      "unit": "items",
+      "provider": "timestral",
+      "provider_revision": "mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47;code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "observations": [
+        {
+          "time": "2026-10-16T00:00:00Z",
+          "value": 10
+        },
+        {
+          "time": "2026-10-17T00:00:00Z",
+          "value": 16
+        },
+        {
+          "time": "2026-10-18T00:00:00Z",
+          "value": 14
+        },
+        {
+          "time": "2026-10-19T00:00:00Z",
+          "value": 12
+        },
+        {
+          "time": "2026-10-20T00:00:00Z",
+          "value": 18
+        },
+        {
+          "time": "2026-10-21T00:00:00Z",
+          "value": 15
+        }
+      ],
+      "forecast": [
+        {
+          "time": "2026-10-22T00:00:00Z",
+          "value": 14.382333755493164
+        },
+        {
+          "time": "2026-10-23T00:00:00Z",
+          "value": 14.792917251586914
+        },
+        {
+          "time": "2026-10-24T00:00:00Z",
+          "value": 14.500547409057617
+        }
+      ],
+      "assumptions": [
+        "Synthetic retail demonstration; hand-authored item totals, not observed customer or benchmark data.",
+        "Fixed UTC daily buckets use right endpoints; available_at equals event_time by synthetic assumption, not observed publication history.",
+        "No inventory, returns, deliveries or stockout mechanism is represented; item totals alone do not establish availability.",
+        "Pinned local Timestral primary; seasonal repetition is only the independent reference.",
+        "Synthetic illustrative inputs; model marginal quantiles do not establish calibration, joint probabilities or general forecast accuracy.",
+        "Timestral checkpoint=mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47; code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff; CPU fp32; official defaults; missing values remain NaN; marginal quantiles only"
+      ],
+      "quantiles": {
+        "0.01": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "0.05": [
+          [
+            6.489781379699707,
+            5.766624450683594,
+            4.45715856552124
+          ]
+        ],
+        "0.1": [
+          [
+            9.051474571228027,
+            8.87442398071289,
+            8.125255584716797
+          ]
+        ],
+        "0.15": [
+          [
+            10.384989738464355,
+            10.373449325561523,
+            9.792316436767578
+          ]
+        ],
+        "0.2": [
+          [
+            11.07634162902832,
+            11.308979034423828,
+            10.749104499816895
+          ]
+        ],
+        "0.25": [
+          [
+            11.843225479125977,
+            12.000574111938477,
+            11.524008750915527
+          ]
+        ],
+        "0.3": [
+          [
+            12.275192260742188,
+            12.692777633666992,
+            12.277421951293945
+          ]
+        ],
+        "0.35": [
+          [
+            12.866268157958984,
+            13.26103401184082,
+            12.833539962768555
+          ]
+        ],
+        "0.4": [
+          [
+            13.380485534667969,
+            13.77754020690918,
+            13.43638801574707
+          ]
+        ],
+        "0.45": [
+          [
+            13.958213806152344,
+            14.375199317932129,
+            13.98954963684082
+          ]
+        ],
+        "0.5": [
+          [
+            14.382333755493164,
+            14.792917251586914,
+            14.500547409057617
+          ]
+        ],
+        "0.55": [
+          [
+            14.792455673217773,
+            15.273839950561523,
+            15.047758102416992
+          ]
+        ],
+        "0.6": [
+          [
+            15.35936164855957,
+            15.885214805603027,
+            15.590813636779785
+          ]
+        ],
+        "0.65": [
+          [
+            15.918009757995605,
+            16.369421005249023,
+            16.24135971069336
+          ]
+        ],
+        "0.7": [
+          [
+            16.464580535888672,
+            16.965362548828125,
+            16.826200485229492
+          ]
+        ],
+        "0.75": [
+          [
+            16.96277618408203,
+            17.669315338134766,
+            17.6299991607666
+          ]
+        ],
+        "0.8": [
+          [
+            17.765790939331055,
+            18.35629653930664,
+            18.4935302734375
+          ]
+        ],
+        "0.85": [
+          [
+            18.58676528930664,
+            19.407257080078125,
+            19.64902687072754
+          ]
+        ],
+        "0.9": [
+          [
+            20.00229263305664,
+            20.991336822509766,
+            21.505828857421875
+          ]
+        ],
+        "0.95": [
+          [
+            22.46539306640625,
+            23.86856460571289,
+            25.17843246459961
+          ]
+        ],
+        "0.99": [
+          [
+            34.81352996826172,
+            41.469749450683594,
+            48.70452117919922
+          ]
+        ]
+      },
+      "baseline_forecast": [
+        {
+          "time": "2026-10-22T00:00:00Z",
+          "value": 12.0
+        },
+        {
+          "time": "2026-10-23T00:00:00Z",
+          "value": 18.0
+        },
+        {
+          "time": "2026-10-24T00:00:00Z",
+          "value": 15.0
+        }
+      ],
+      "baseline_period": 3
+    },
+    {
+      "id": "energy",
+      "label": "Energy",
+      "source_id": "energy_power",
+      "graph_id": "demo_energy_timestral",
+      "graph_version": 1,
+      "snapshot_id": "4158704f734b71aa06572bc66fcee0423e2dd7af2f6e6e3d772d5b1f57edc02f",
+      "run_id": "5d7a063ca1a5a461a0fa17da6cfa800d800671c907065fda3c52eb4798a76162",
+      "as_of": "2026-10-21T06:00:00Z",
+      "cadence": "hourly",
+      "unit": "kW",
+      "provider": "timestral",
+      "provider_revision": "mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47;code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "observations": [
+        {
+          "time": "2026-10-21T01:00:00Z",
+          "value": 0.6
+        },
+        {
+          "time": "2026-10-21T02:00:00Z",
+          "value": 1.0
+        },
+        {
+          "time": "2026-10-21T03:00:00Z",
+          "value": 1.4
+        },
+        {
+          "time": "2026-10-21T04:00:00Z",
+          "value": 0.8
+        },
+        {
+          "time": "2026-10-21T05:00:00Z",
+          "value": 1.2
+        },
+        {
+          "time": "2026-10-21T06:00:00Z",
+          "value": 1.6
+        }
+      ],
+      "forecast": [
+        {
+          "time": "2026-10-21T07:00:00Z",
+          "value": 1.3668087720870972
+        },
+        {
+          "time": "2026-10-21T08:00:00Z",
+          "value": 1.326211929321289
+        },
+        {
+          "time": "2026-10-21T09:00:00Z",
+          "value": 1.3060297966003418
+        }
+      ],
+      "assumptions": [
+        "Synthetic energy demonstration; hand-authored hourly mean power, not observed meter or benchmark data.",
+        "Fixed UTC hourly buckets use right endpoints; available_at equals event_time by synthetic assumption, with no local-time or DST conversion.",
+        "Values measure mean power in kW, not energy in kWh; no meter integration or missing-minute validation was performed.",
+        "Pinned local Timestral primary; seasonal repetition is only the independent reference.",
+        "Synthetic illustrative inputs; model marginal quantiles do not establish calibration, joint probabilities or general forecast accuracy.",
+        "Timestral checkpoint=mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47; code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff; CPU fp32; official defaults; missing values remain NaN; marginal quantiles only"
+      ],
+      "quantiles": {
+        "0.01": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "0.05": [
+          [
+            0.24536609649658203,
+            0.0004356205463409424,
+            0.0
+          ]
+        ],
+        "0.1": [
+          [
+            0.6165645122528076,
+            0.4921019375324249,
+            0.37616151571273804
+          ]
+        ],
+        "0.15": [
+          [
+            0.7917624711990356,
+            0.6960145235061646,
+            0.6237163543701172
+          ]
+        ],
+        "0.2": [
+          [
+            0.8906319737434387,
+            0.8201765418052673,
+            0.7594192028045654
+          ]
+        ],
+        "0.25": [
+          [
+            0.9930905699729919,
+            0.917961597442627,
+            0.8711925745010376
+          ]
+        ],
+        "0.3": [
+          [
+            1.0665878057479858,
+            1.0112359523773193,
+            0.9781832695007324
+          ]
+        ],
+        "0.35": [
+          [
+            1.1563687324523926,
+            1.096060037612915,
+            1.0599875450134277
+          ]
+        ],
+        "0.4": [
+          [
+            1.2280805110931396,
+            1.1764917373657227,
+            1.146045207977295
+          ]
+        ],
+        "0.45": [
+          [
+            1.3225882053375244,
+            1.267336368560791,
+            1.2356626987457275
+          ]
+        ],
+        "0.5": [
+          [
+            1.3668087720870972,
+            1.326211929321289,
+            1.3060297966003418
+          ]
+        ],
+        "0.55": [
+          [
+            1.4455230236053467,
+            1.414823055267334,
+            1.4070384502410889
+          ]
+        ],
+        "0.6": [
+          [
+            1.5169570446014404,
+            1.5137025117874146,
+            1.49363112449646
+          ]
+        ],
+        "0.65": [
+          [
+            1.6060526371002197,
+            1.5857012271881104,
+            1.606186032295227
+          ]
+        ],
+        "0.7": [
+          [
+            1.6781936883926392,
+            1.6764686107635498,
+            1.6957159042358398
+          ]
+        ],
+        "0.75": [
+          [
+            1.7276601791381836,
+            1.770085096359253,
+            1.8284227848052979
+          ]
+        ],
+        "0.8": [
+          [
+            1.8364572525024414,
+            1.8766474723815918,
+            1.9691009521484375
+          ]
+        ],
+        "0.85": [
+          [
+            1.9292587041854858,
+            2.024810314178467,
+            2.1650748252868652
+          ]
+        ],
+        "0.9": [
+          [
+            2.108325958251953,
+            2.2655630111694336,
+            2.4784815311431885
+          ]
+        ],
+        "0.95": [
+          [
+            2.4443211555480957,
+            2.722219944000244,
+            3.138411045074463
+          ]
+        ],
+        "0.99": [
+          [
+            4.802650451660156,
+            6.581245422363281,
+            9.156484603881836
+          ]
+        ]
+      },
+      "baseline_forecast": [
+        {
+          "time": "2026-10-21T07:00:00Z",
+          "value": 0.8
+        },
+        {
+          "time": "2026-10-21T08:00:00Z",
+          "value": 1.2
+        },
+        {
+          "time": "2026-10-21T09:00:00Z",
+          "value": 1.6
+        }
+      ],
+      "baseline_period": 3
+    },
+    {
+      "id": "activity",
+      "label": "Activity",
+      "source_id": "activity_views",
+      "graph_id": "demo_activity_timestral",
+      "graph_version": 1,
+      "snapshot_id": "a051db35b38738f323604d0a5344dd0125fdcc51cb08f90a5a47f425b9d80eda",
+      "run_id": "be9bd3539f2cce0339a09cb866908a05096b704e702e92e68ea53ece4e2e34b0",
+      "as_of": "2026-10-21T00:00:00Z",
+      "cadence": "daily",
+      "unit": "views",
+      "provider": "timestral",
+      "provider_revision": "mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47;code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "observations": [
+        {
+          "time": "2026-10-16T00:00:00Z",
+          "value": 100
+        },
+        {
+          "time": "2026-10-17T00:00:00Z",
+          "value": 160
+        },
+        {
+          "time": "2026-10-18T00:00:00Z",
+          "value": 140
+        },
+        {
+          "time": "2026-10-19T00:00:00Z",
+          "value": 120
+        },
+        {
+          "time": "2026-10-20T00:00:00Z",
+          "value": 180
+        },
+        {
+          "time": "2026-10-21T00:00:00Z",
+          "value": 150
+        }
+      ],
+      "forecast": [
+        {
+          "time": "2026-10-22T00:00:00Z",
+          "value": 143.82334899902344
+        },
+        {
+          "time": "2026-10-23T00:00:00Z",
+          "value": 147.92916870117188
+        },
+        {
+          "time": "2026-10-24T00:00:00Z",
+          "value": 145.00546264648438
+        }
+      ],
+      "assumptions": [
+        "Synthetic activity demonstration; hand-authored daily view totals, not observed Wikimedia or benchmark data.",
+        "Fixed UTC daily buckets use right endpoints; available_at equals event_time by synthetic assumption, not observed API release history.",
+        "Views are aggregate counts, not unique users; no bot classification, campaign or causal mechanism is represented.",
+        "Pinned local Timestral primary; seasonal repetition is only the independent reference.",
+        "Synthetic illustrative inputs; model marginal quantiles do not establish calibration, joint probabilities or general forecast accuracy.",
+        "Timestral checkpoint=mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47; code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff; CPU fp32; official defaults; missing values remain NaN; marginal quantiles only"
+      ],
+      "quantiles": {
+        "0.01": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "0.05": [
+          [
+            64.89785766601562,
+            57.66628646850586,
+            44.57160568237305
+          ]
+        ],
+        "0.1": [
+          [
+            90.51476287841797,
+            88.74424743652344,
+            81.25255584716797
+          ]
+        ],
+        "0.15": [
+          [
+            103.84992218017578,
+            103.7344970703125,
+            97.92317199707031
+          ]
+        ],
+        "0.2": [
+          [
+            110.76343536376953,
+            113.08980560302734,
+            107.49105072021484
+          ]
+        ],
+        "0.25": [
+          [
+            118.43225860595703,
+            120.00574493408203,
+            115.24009704589844
+          ]
+        ],
+        "0.3": [
+          [
+            122.75192260742188,
+            126.92778015136719,
+            122.77422332763672
+          ]
+        ],
+        "0.35": [
+          [
+            128.66268920898438,
+            132.6103515625,
+            128.3354034423828
+          ]
+        ],
+        "0.4": [
+          [
+            133.8048553466797,
+            137.77540588378906,
+            134.3638916015625
+          ]
+        ],
+        "0.45": [
+          [
+            139.58213806152344,
+            143.75198364257812,
+            139.8955078125
+          ]
+        ],
+        "0.5": [
+          [
+            143.82334899902344,
+            147.92916870117188,
+            145.00546264648438
+          ]
+        ],
+        "0.55": [
+          [
+            147.924560546875,
+            152.7384033203125,
+            150.47760009765625
+          ]
+        ],
+        "0.6": [
+          [
+            153.5936279296875,
+            158.85214233398438,
+            155.90814208984375
+          ]
+        ],
+        "0.65": [
+          [
+            159.18011474609375,
+            163.6942138671875,
+            162.41360473632812
+          ]
+        ],
+        "0.7": [
+          [
+            164.64581298828125,
+            169.65362548828125,
+            168.2620086669922
+          ]
+        ],
+        "0.75": [
+          [
+            169.62777709960938,
+            176.69314575195312,
+            176.29998779296875
+          ]
+        ],
+        "0.8": [
+          [
+            177.65789794921875,
+            183.5629425048828,
+            184.93528747558594
+          ]
+        ],
+        "0.85": [
+          [
+            185.8676300048828,
+            194.07257080078125,
+            196.49024963378906
+          ]
+        ],
+        "0.9": [
+          [
+            200.02291870117188,
+            209.913330078125,
+            215.05825805664062
+          ]
+        ],
+        "0.95": [
+          [
+            224.65390014648438,
+            238.6855926513672,
+            251.7843017578125
+          ]
+        ],
+        "0.99": [
+          [
+            348.13519287109375,
+            414.69744873046875,
+            487.045166015625
+          ]
+        ]
+      },
+      "baseline_forecast": [
+        {
+          "time": "2026-10-22T00:00:00Z",
+          "value": 120.0
+        },
+        {
+          "time": "2026-10-23T00:00:00Z",
+          "value": 180.0
+        },
+        {
+          "time": "2026-10-24T00:00:00Z",
+          "value": 150.0
+        }
+      ],
+      "baseline_period": 3
+    }
+  ],
+  "journey": {
+    "schema_version": 1,
+    "generated_at": "2026-11-09T09:40:51.982164+00:00",
+    "interface": "official MCP Python SDK over stdio",
+    "sdk_version": "2.3.0",
+    "source": {
+      "id": "demand",
+      "fixture": "examples/release-demo/observations.csv",
+      "fixture_sha256": "8c13c1e16ac46e1ec9b62785035ba52d3aa4f51268593d5e37616000434bab27",
+      "snapshot_id": "5be928f372298567b1844c48cc2e36528bd09543b71264782b047fb52d71131a",
+      "snapshot_as_of": "2026-10-23T00:00:00Z",
+      "observation_count": 296,
+      "event_time_start": "2026-01-01T00:00:00Z",
+      "event_time_end": "2026-10-23T00:00:00Z",
+      "synthetic": true,
+      "assumptions": [
+        "All values are hand-authored synthetic counts; they are not sales records or a benchmark dataset.",
+        "Event timestamps and publication timestamps use daily UTC buckets; availability equals event time only by synthetic assumption.",
+        "The series alternates 1 and 3 to make a deterministic toy fixture; it has no represented customer, inventory, calendar or causal process.",
+        "The added 2026-10-24 value is a synthetic later observation appended only after the initial forecast and question have been recorded."
+      ]
+    },
+    "forecast": {
+      "job_id": "3e2a5b301555f701816f323354bc59d295b5fb3c75520b56cd002cb39b1df075",
+      "run_id": "ff66ccf8e568170951c6f24e2eb9382d12aa2a1cafceb88ac20c1e8a122d06cf",
+      "state": "completed",
+      "as_of": "2026-10-23T00:00:00Z",
+      "provider": "timestral",
+      "provider_revision": "mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47;code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "forecast": [
+        {
+          "time": "2026-10-24T00:00:00Z",
+          "value": 1.0128295421600342,
+          "unit": "orders"
+        }
+      ],
+      "baseline_provider": "seasonal_naive",
+      "baseline_forecast": [
+        {
+          "time": "2026-10-24T00:00:00Z",
+          "value": 3.0,
+          "unit": "orders"
+        }
+      ]
+    },
+    "historical_comparison": {
+      "backtest_id": "0a6bfb9ee5613c1f7704dae2d057b18d0c342eae91b91ede3247588fe3e4870b",
+      "status": "completed",
+      "origin_count": 90,
+      "partitions": [
+        {
+          "partition": "exploration",
+          "planned": 30,
+          "matched_count": 30,
+          "model_mae": 0.26940266688664755,
+          "baseline_mae": 2.0,
+          "relative_mae": 0.13470133344332377,
+          "relative_mae_reason": null
+        },
+        {
+          "partition": "selection",
+          "planned": 30,
+          "matched_count": 30,
+          "model_mae": 0.007905646165211996,
+          "baseline_mae": 2.0,
+          "relative_mae": 0.003952823082605998,
+          "relative_mae_reason": null
+        },
+        {
+          "partition": "final",
+          "planned": 30,
+          "matched_count": 30,
+          "model_mae": 0.009475994110107421,
+          "baseline_mae": 2.0,
+          "relative_mae": 0.004737997055053711,
+          "relative_mae_reason": null
+        }
+      ],
+      "interpretation_limit": "These scores describe only the recorded matched cells; they do not establish future accuracy or statistical significance."
+    },
+    "question": {
+      "id": "d5b8f6fcb6c14d7ef478177febdc44d7c3c6445c54378819bd2a365c1a0b20bb",
+      "title": "The next daily demand point",
+      "revision": 1,
+      "recovered_after_mcp_reconnect": true,
+      "references": [
+        "run",
+        "watch",
+        "run"
+      ],
+      "exact_browser_link": "http://127.0.0.1:4173/#/w/0fa6c44a6d24be34a5e7e54187a9ecfc/question/d5b8f6fcb6c14d7ef478177febdc44d7c3c6445c54378819bd2a365c1a0b20bb",
+      "context_view_tool_returned": true
+    },
+    "worker_update": {
+      "source_update_state": "processed_by_independent_worker",
+      "run_id": "c9126611b3a3925829999ec0a49e02548a80bed8128e38d05540a1c3240590a1",
+      "source_snapshot_id": "b9645a3b8c75c50ee0f7783b4bf4d8d11ff3c71096234a0b63211535a142646a",
+      "observation": {
+        "time": "2026-10-24",
+        "value": 7,
+        "published": "2026-10-24",
+        "unit": "orders"
+      },
+      "event_id": "d510e01f927dbeffa263b50b420e4843eabb94fcad01ae8bb7a18c00bddc893b",
+      "event_kind": "forecast_issued",
+      "quality": "provisional",
+      "reason": "insufficient_new_final_origins",
+      "requalification_new_origins": 1,
+      "change_summary": {
+        "previous_run_id": "ff66ccf8e568170951c6f24e2eb9382d12aa2a1cafceb88ac20c1e8a122d06cf",
+        "current_run_id": "c9126611b3a3925829999ec0a49e02548a80bed8128e38d05540a1c3240590a1",
+        "changes": [],
+        "added_targets": [
+          {
+            "node_id": "forecast",
+            "series_id": "demand",
+            "timestamp": "2026-10-25T00:00:00+00:00"
+          },
+          {
+            "node_id": "question",
+            "series_id": "demand",
+            "timestamp": "2026-10-25T00:00:00+00:00"
+          },
+          {
+            "node_id": "reference",
+            "series_id": "demand",
+            "timestamp": "2026-10-25T00:00:00+00:00"
+          }
+        ],
+        "removed_targets": [
+          {
+            "node_id": "forecast",
+            "series_id": "demand",
+            "timestamp": "2026-10-24T00:00:00+00:00"
+          },
+          {
+            "node_id": "question",
+            "series_id": "demand",
+            "timestamp": "2026-10-24T00:00:00+00:00"
+          },
+          {
+            "node_id": "reference",
+            "series_id": "demand",
+            "timestamp": "2026-10-24T00:00:00+00:00"
+          }
+        ],
+        "common_target_count": 0,
+        "incomparable": [],
+        "new_snapshot_ids": [
+          "b9645a3b8c75c50ee0f7783b4bf4d8d11ff3c71096234a0b63211535a142646a"
+        ],
+        "new_evidence_ids": [],
+        "explanation": "Observed forecast differences at common targets and newly available input snapshots; input dependencies do not establish causal effects.",
+        "watch_id": "7a32578b22bf55c2add9e7b82b0a0eb285973abc9c4913aba0d4d56225693fc9",
+        "candidate_id": "35064620c264c3fa1b65d064dff9322707497e6f29a496f0bf9c12fa96521a3e",
+        "template_id": "expected_deviation",
+        "question": "Registered expected_deviation question for demand.",
+        "dependencies": [
+          "demand"
+        ]
+      },
+      "webhook_state": "delivered",
+      "webhook_attempts": 1,
+      "received_while_mcp_disconnected": true,
+      "provisional_notice": {
+        "status": "provisional",
+        "reason": "insufficient_new_final_origins"
+      }
+    },
+    "timings": {
+      "automation_seconds_to_first_forecast": 11.673,
+      "automation_end_to_end_seconds": 73.34,
+      "mcp_reconnect_recovery_seconds": 0.712,
+      "disconnected_processing_seconds": 61.604
+    },
+    "manual_steps_before_first_forecast": [
+      "Install the pinned Python dependencies and MCP extra.",
+      "Review the separate Timestral weights license and prepare the pinned model.",
+      "Review and explicitly approve the synthetic CSV mapping and UTC cutoff; the runner records this declared approval.",
+      "Choose a fresh private workspace path and run the reproduction command."
+    ],
+    "provenance": {
+      "model": "mistralai/Timestral-28M@49b26409ac87b5935539a5d8ffe7f397b720db47;code=a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "weights_revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+      "code_revision": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "model_device": "cpu",
+      "model_dtype": "float32",
+      "baseline": "seasonal_naive; independent comparator, not a silent fallback",
+      "dataset": "hand-authored synthetic CSV; no external data source"
+    },
+    "limits": [
+      "Synthetic values and a historical comparison on this fixture do not establish real-world accuracy or provider superiority.",
+      "No prepared model weights are included in the wheel or source archive."
+    ]
+  }
+}
